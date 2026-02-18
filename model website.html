@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>model website</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+
+  /* BACKGROUND IMAGE */
+  background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+  url("https://img.freepik.com/premium-vector/metallic-gray-background-formed-as-hexagonal-shape_3442-99.jpg?semt=ais_user_personalization&w=740&q=80");
+  background-size:cover;
+  background-position:center;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:white;
+  padding:25px;
+  width:320px;
+  border-radius:10px;
+  text-align:center;
+  display:none;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+input,button{
+  width:80%;
+  padding:10px;
+  margin:8px 0;
+}
+
+button{
+  background:black;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+button:hover{
+  background:#5a67d8;
+}
+
+#imagePage{
+  display:none;
+  width:100%;
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+.overlay{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  padding:15px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+<div class="box" id="registerPage">
+<h2>Register</h2>
+<input type="text" id="ruser" placeholder="Username">
+<input type="email" id="remail" placeholder="Email">
+<input type="password" id="rpass" placeholder="Password">
+<button onclick="registerUser()">Register</button>
+</div>
+
+<!-- LOGIN -->
+<div class="box" id="loginPage">
+<h2>Login</h2>
+<input type="email" id="lemail" placeholder="Email">
+<input type="password" id="lpass" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+</div>
+
+<!-- UPLOAD -->
+<div class="box" id="uploadPage">
+<h2>Upload Image</h2>
+<input type="file" id="fileInput" accept="image/*">
+<button onclick="uploadImage()">Upload</button>
+</div>
+
+<!-- IMAGE SHOW -->
+<div id="imagePage">
+  <div class="overlay">
+    <h3>Uploaded Image</h3>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+
+let savedUser="";
+let savedEmail="";
+let savedPass="";
+
+document.getElementById("registerPage").style.display="block";
+
+function registerUser(){
+
+  let user=document.getElementById("ruser").value.trim();
+  let email=document.getElementById("remail").value.trim();
+  let pass=document.getElementById("rpass").value.trim();
+
+  if(user==="" || email==="" || pass===""){
+    alert("All fields are required!");
+    return;
+  }
+
+  if(pass.length<6){
+    alert("Password must be at least 6 characters!");
+    return;
+  }
+
+  savedUser=user;
+  savedEmail=email;
+  savedPass=pass;
+
+  alert("Registration Successful!");
+
+  document.getElementById("registerPage").style.display="none";
+  document.getElementById("loginPage").style.display="block";
+}
+
+function loginUser(){
+
+  let email=document.getElementById("lemail").value.trim();
+  let pass=document.getElementById("lpass").value.trim();
+
+  if(email==="" || pass===""){
+    alert("Enter login details!");
+    return;
+  }
+
+  if(email===savedEmail && pass===savedPass){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("uploadPage").style.display="block";
+  }else{
+    alert("Wrong Email or Password!");
+  }
+}
+
+function uploadImage(){
+
+  let file=document.getElementById("fileInput").files[0];
+
+  if(!file){
+    alert("Select an image first!");
+    return;
+  }
+
+  let reader=new FileReader();
+
+  reader.onload=function(e){
+    document.getElementById("uploadPage").style.display="none";
+    document.getElementById("imagePage").style.display="block";
+    document.getElementById("imagePage").style.backgroundImage=
+    "url('"+e.target.result+"')";
+  }
+
+  reader.readAsDataURL(file);
+}
+
+function logout(){
+  location.reload();
+}
+
+</script>
+
+</body>
+</html>
